@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtistaPH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .bg-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .bg-glow-1 { width: 500px; height: 500px; background: rgba(255,68,68,0.12); top: -100px; right: -80px; }
+    .bg-glow-2 { width: 350px; height: 350px; background: rgba(255,68,68,0.08); bottom: -60px; left: -60px; }
+    .bg-glow-3 { width: 200px; height: 200px; background: rgba(255,150,68,0.06); top: 40%; left: 20%; }
+
+    .container {
+      text-align: center;
+      padding: 56px 72px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+      max-width: 480px;
+      width: 90%;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-wrap {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #ff4444, #ff6b6b);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 24px;
+      box-shadow: 0 12px 32px rgba(255,68,68,0.35);
+      animation: float 3.5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+    h1 span { color: #ff4444; }
+
+    .tagline {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .tag {
+      background: rgba(255,68,68,0.12);
+      color: #ff8080;
+      border: 1px solid rgba(255,68,68,0.2);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 40px;
+      background: #ff4444;
+      color: #fff;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 28px rgba(255,68,68,0.4);
+      letter-spacing: 0.01em;
+    }
+    .links a:hover {
+      background: #e63939;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(255,68,68,0.5);
+    }
+    .links a:active { transform: translateY(-1px); }
+
+    .arrow { font-size: 1rem; transition: transform 0.2s; }
+    .links a:hover .arrow { transform: translateX(4px); }
+
+    .footer-text {
+      margin-top: 28px;
+      color: rgba(255,255,255,0.2);
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+  <div class="container">
+    <div class="logo-wrap">🎨</div>
+    <h1>Artista<span>PH</span></h1>
+    <p class="tagline">Local Marketplace for Filipino Celebrities.<br/>Authentic. Exclusive. Yours.</p>
+    <div class="tags">
+      <span class="tag">🛒 Buy &amp; Sell</span>
+      <span class="tag">⭐ Celebrity Items</span>
+      <span class="tag">🇵🇭 Local Market</span>
+    </div>
+    <div class="links">
+      <a href="/overview">Browse Products <span class="arrow">→</span></a>
+    </div>
+    <p class="footer-text">IT Elective 3 &nbsp;·&nbsp; ArtistaPH Marketplace</p>
+  </div>
+</body>
+</html>

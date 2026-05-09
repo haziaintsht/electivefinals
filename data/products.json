@@ -1,0 +1,178 @@
+[
+  {
+    "id": 1,
+    "name": "Designer Sunglasses",
+    "price": 8500,
+    "category": "Accessories",
+    "description": "Used in a movie shoot, classic black",
+    "seller": "Piolo Pascual"
+  },
+  {
+    "id": 2,
+    "name": "Luxury Wristwatch",
+    "price": 45000,
+    "category": "Jewelry",
+    "description": "Pre-loved, limited edition",
+    "seller": "Marian Rivera"
+  },
+  {
+    "id": 3,
+    "name": "Autographed Script",
+    "price": 1500,
+    "category": "Memorabilia",
+    "description": "Final draft of a hit rom-com",
+    "seller": "Kathryn Bernardo"
+  },
+  {
+    "id": 4,
+    "name": "Leather Boots",
+    "price": 3200,
+    "category": "Footwear",
+    "description": "Worn on a concert tour, Size 9",
+    "seller": "Daniel Padilla"
+  },
+  {
+    "id": 5,
+    "name": "Silk Evening Gown",
+    "price": 12000,
+    "category": "Clothes",
+    "description": "Red carpet ready, fits XS-Small",
+    "seller": "Anne Curtis"
+  },
+  {
+    "id": 6,
+    "name": "Vintage Film Camera",
+    "price": 7500,
+    "category": "Photography",
+    "description": "Well-maintained, personal collection",
+    "seller": "Dingdong Dantes"
+  },
+  {
+    "id": 7,
+    "name": "Signed Basketball",
+    "price": 5000,
+    "category": "Sports",
+    "description": "From a celebrity charity game",
+    "seller": "Gerald Anderson"
+  },
+  {
+    "id": 8,
+    "name": "Denim Jacket",
+    "price": 2800,
+    "category": "Clothes",
+    "description": "Distressed style, unisex",
+    "seller": "Coco Martin"
+  },
+  {
+    "id": 9,
+    "name": "Perfume Collection",
+    "price": 4200,
+    "category": "Beauty",
+    "description": "Signature scent, 90% full",
+    "seller": "Heart Evangelista"
+  },
+  {
+    "id": 10,
+    "name": "Action Figure Set",
+    "price": 3500,
+    "category": "Collectibles",
+    "description": "Rare superhero figures",
+    "seller": "Alden Richards"
+  },
+  {
+    "id": 11,
+    "name": "Yoga Mat & Gear",
+    "price": 1800,
+    "category": "Fitness",
+    "description": "Premium quality, barely used",
+    "seller": "Liza Soberano"
+  },
+  {
+    "id": 12,
+    "name": "Acoustic Guitar",
+    "price": 15000,
+    "category": "Instruments",
+    "description": "Custom wood, great tone",
+    "seller": "James Reid"
+  },
+  {
+    "id": 13,
+    "name": "Stiletto Heels",
+    "price": 5500,
+    "category": "Footwear",
+    "description": "Designer brand, 4-inch heels",
+    "seller": "Vice Ganda"
+  },
+  {
+    "id": 14,
+    "name": "Cookbook (Signed)",
+    "price": 800,
+    "category": "Books",
+    "description": "Personal recipes and tips",
+    "seller": "Judy Ann Santos"
+  },
+  {
+    "id": 15,
+    "name": "Travel Backpack",
+    "price": 4500,
+    "category": "Travel",
+    "description": "Heavy duty, used for vlogging",
+    "seller": "Enrique Gil"
+  },
+  {
+    "id": 16,
+    "name": "Statement Earrings",
+    "price": 1200,
+    "category": "Jewelry",
+    "description": "Handmade, oversized gold hoops",
+    "seller": "Nadine Lustre"
+  },
+  {
+    "id": 17,
+    "name": "Gaming Chair",
+    "price": 9000,
+    "category": "Furniture",
+    "description": "Ergonomic, like new",
+    "seller": "Joshua Garcia"
+  },
+  {
+    "id": 18,
+    "name": "Digital Tablet",
+    "price": 22000,
+    "category": "Electronics",
+    "description": "For drawing and scripts",
+    "seller": "Bea Alonzo"
+  },
+  {
+    "id": 19,
+    "name": "Retro Vinyl Player",
+    "price": 6000,
+    "category": "Electronics",
+    "description": "Built-in speakers, wood finish",
+    "seller": "Jericho Rosales"
+  },
+  {
+    "id": 20,
+    "name": "Summer Fedora Hat",
+    "price": 950,
+    "category": "Accessories",
+    "description": "Beach essential, stylish",
+    "seller": "Maine Mendoza"
+  },
+  {
+    "id": 21,
+    "name": "IPhone 17 Pro max",
+    "price": 59999,
+    "category": "Electronics",
+    "description": "Used IPhone",
+    "seller": "Diwata"
+  },
+  {
+    "id": 22,
+    "name": "Batang Quiapo Shirt Signed",
+    "price": 25000,
+    "category": "Clothing",
+    "description": "Classic shirt",
+    "seller": "Coco Martin"
+  }
+]

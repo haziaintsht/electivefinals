@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Browse Products — ArtistaPH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f1f5f9; color: #0f172a; }
+
+    /* ── Header ── */
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .header-left { display: flex; align-items: center; gap: 20px; }
+    .back-btn {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .back-btn:hover { color: #fff; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, #ff4444, #ff6b6b);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(255,68,68,0.3);
+    }
+    .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .brand-sub { font-size: 0.7rem; color: rgba(255,255,255,0.35); font-weight: 400; margin-top: 1px; letter-spacing: 0.04em; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    header .btn-link, header button {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    header .btn-link:hover, header button:hover {
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    header button.btn-add-product {
+      background: #ff4444;
+      color: #fff;
+      border-color: #ff4444;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(255,68,68,0.35);
+    }
+    header button.btn-add-product:hover {
+      background: #e63939;
+      border-color: #e63939;
+      box-shadow: 0 5px 14px rgba(255,68,68,0.45);
+    }
+
+    /* ── Filters ── */
+    .filters {
+      background: #fff;
+      padding: 14px 40px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; }
+    .filter-group label {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .filter-group input, .filter-group select {
+      padding: 8px 11px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      min-width: 128px;
+      font-family: inherit;
+      background: #f8fafc;
+      color: #0f172a;
+      transition: all 0.2s;
+    }
+    .filter-group input:focus, .filter-group select:focus {
+      outline: none;
+      border-color: #ff4444;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(255,68,68,0.1);
+    }
+    .btn-apply {
+      background: #ff4444;
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.84rem;
+      font-family: inherit;
+      transition: all 0.2s;
+      align-self: flex-end;
+      box-shadow: 0 3px 10px rgba(255,68,68,0.3);
+      letter-spacing: 0.01em;
+    }
+    .btn-apply:hover { background: #e63939; transform: translateY(-1px); box-shadow: 0 5px 14px rgba(255,68,68,0.4); }
+    .btn-apply:active { transform: translateY(0); }
+
+    /* ── Grid ── */
+    .grid-wrap { max-width: 1280px; margin: 0 auto; padding: 28px 40px 8px; }
+    .grid-label { font-size: 0.8rem; font-weight: 600; color: #94a3b8; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 18px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px 28px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+      border: 1.5px solid #f1f5f9;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff4444, #ff8080);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+      border-color: #fee2e2;
+    }
+    .card:hover::before { opacity: 1; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff1f0;
+      color: #ff4444;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid #ffe4e6;
+    }
+    .card-name { font-size: 1rem; color: #0f172a; font-weight: 600; line-height: 1.35; }
+    .price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ff4444;
+      letter-spacing: -0.03em;
+    }
+    .price::before { content: ''; }
+    .seller { font-size: 0.8rem; color: #94a3b8; font-weight: 500; }
+    .card-actions { display: flex; gap: 6px; margin-top: 6px; }
+    .btn-view {
+      flex: 1; text-align: center; padding: 9px 6px;
+      background: #ff4444; color: #fff; border-radius: 8px;
+      text-decoration: none; font-size: 0.78rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-view:hover { background: #e63939; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(255,68,68,0.3); }
+    .btn-api {
+      flex: 1; text-align: center; padding: 9px 6px;
+      background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe;
+      border-radius: 8px; font-size: 0.78rem; font-weight: 500;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-api:hover { background: #dbeafe; transform: translateY(-1px); }
+    .btn-edit {
+      flex: 1; padding: 9px 6px;
+      background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa;
+      border-radius: 8px; font-size: 0.78rem; cursor: pointer; font-weight: 500;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .btn-edit:hover { background: #ffedd5; transform: translateY(-1px); }
+    .btn-delete {
+      flex: 1; padding: 9px 6px;
+      background: #fff1f2; color: #dc2626; border: 1px solid #fecdd3;
+      border-radius: 8px; font-size: 0.78rem; cursor: pointer; font-weight: 500;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .btn-delete:hover { background: #ffe4e6; transform: translateY(-1px); }
+
+    /* ── Pagination ── */
+    .pagination {
+      padding: 12px 40px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .pagination-info {
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 500;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .pagination-controls { display: flex; gap: 5px; align-items: center; }
+    .pagination button {
+      padding: 7px 13px;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: inherit;
+      font-weight: 600;
+      color: #475569;
+      transition: all 0.2s;
+    }
+    .pagination button:hover:not(:disabled) { border-color: #ff4444; color: #ff4444; background: #fff1f0; transform: translateY(-1px); }
+    .pagination button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .pagination button.active { background: #ff4444; color: #fff; border-color: #ff4444; box-shadow: 0 3px 8px rgba(255,68,68,0.3); }
+
+    /* ── Modals ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15,23,42,0.7);
+      z-index: 100; justify-content: center; align-items: center;
+      backdrop-filter: blur(6px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%; max-width: 460px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+      animation: modalIn 0.22s cubic-bezier(0.16,1,0.3,1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal h2 {
+      margin-bottom: 6px;
+      font-size: 1.2rem;
+      color: #0f172a;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .modal-subtitle { font-size: 0.82rem; color: #94a3b8; margin-bottom: 20px; }
+    .modal label {
+      display: block;
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-bottom: 5px;
+      margin-top: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .modal input, .modal textarea, .modal select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #f8fafc;
+      color: #0f172a;
+      transition: all 0.2s;
+    }
+    .modal input:focus, .modal textarea:focus, .modal select:focus {
+      outline: none;
+      border-color: #ff4444;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(255,68,68,0.1);
+    }
+    .modal textarea { resize: vertical; min-height: 80px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+    .btn-primary {
+      background: #ff4444; color: #fff; border: none;
+      padding: 11px 24px; border-radius: 10px; cursor: pointer;
+      font-size: 0.88rem; font-weight: 700; font-family: inherit;
+      transition: all 0.2s; box-shadow: 0 4px 14px rgba(255,68,68,0.3);
+    }
+    .btn-primary:hover { background: #e63939; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255,68,68,0.4); }
+    .btn-cancel {
+      background: #f1f5f9; color: #475569; border: none;
+      padding: 11px 20px; border-radius: 10px; cursor: pointer;
+      font-size: 0.88rem; font-weight: 600; font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: #0f172a; color: #fff;
+      padding: 13px 20px; border-radius: 12px;
+      font-size: 0.85rem; font-weight: 500;
+      opacity: 0; transition: all 0.3s ease;
+      z-index: 200; pointer-events: none;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+      border-left: 4px solid #ff4444;
+      max-width: 320px;
+    }
+    .toast.show { opacity: 1; transform: translateY(-6px); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="/" class="back-btn">← Back</a>
+    <div class="brand">
+      <div class="brand-icon">🎨</div>
+      <div>
+        <div class="brand-name">ArtistaPH</div>
+        <div class="brand-sub">MARKETPLACE</div>
+      </div>
+    </div>
+  </div>
+  <div class="header-right">
+    <a href="/api/v1/products/top-3-cheapest" class="btn-link">💰 Top 3 Cheapest</a>
+    <a href="/api/v1/products" class="btn-link">📊 View JSON</a>
+    <button onclick="openAddModal()" class="btn-add-product">➕ Add Product</button>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="filter-group">
+    <label>🏷️ Category</label>
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+      <option value="Electronics">📱 Electronics</option>
+      <option value="Clothing">👕 Clothing</option>
+      <option value="Accessories">👜 Accessories</option>
+      <option value="Jewelry">💍 Jewelry</option>
+      <option value="Footwear">👟 Footwear</option>
+      <option value="Books">📚 Books</option>
+      <option value="Sports">⚽ Sports</option>
+      <option value="Beauty">💄 Beauty</option>
+      <option value="Furniture">🪑 Furniture</option>
+      <option value="Memorabilia">🏅 Memorabilia</option>
+      <option value="Photography">📷 Photography</option>
+      <option value="Collectibles">🎯 Collectibles</option>
+      <option value="Fitness">💪 Fitness</option>
+      <option value="Instruments">🎸 Instruments</option>
+      <option value="Travel">✈️ Travel</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label>💵 Min Price</label>
+    <input type="number" id="minPrice" placeholder="0">
+  </div>
+  <div class="filter-group">
+    <label>💰 Max Price</label>
+    <input type="number" id="maxPrice" placeholder="99999">
+  </div>
+  <div class="filter-group">
+    <label>🔄 Sort By</label>
+    <select id="sortBy">
+      <option value="">Default</option>
+      <option value="price">💸 Price (Low → High)</option>
+      <option value="-price">💵 Price (High → Low)</option>
+      <option value="name">🔤 Name (A–Z)</option>
+      <option value="-name">🔠 Name (Z–A)</option>
+      <option value="createdAt">📅 Date (Oldest)</option>
+      <option value="-createdAt">🕐 Date (Newest)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label>📄 Per Page</label>
+    <select id="limit">
+      <option value="5">5</option>
+      <option value="10" selected>10</option>
+      <option value="20">20</option>
+      <option value="50">50</option>
+    </select>
+  </div>
+  <button class="btn-apply" onclick="applyFilters()">🔍 Apply Filters</button>
+</div>
+
+<div class="grid">
+  {{PRODUCT_CARDS}}
+</div>
+
+<div class="pagination">
+  <div class="pagination-info">
+    <span id="paginationInfo">📊 Loading...</span>
+  </div>
+  <div class="pagination-controls">
+    <button onclick="changePage('prev')" id="prevBtn">⬅️ Prev</button>
+    <span id="pageNumbers"></span>
+    <button onclick="changePage('next')" id="nextBtn">Next ➡️</button>
+  </div>
+</div>
+
+<!-- Add Product Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <h2>➕ Add New Product</h2>
+    <p class="modal-subtitle">Fill in the details below to list a new item.</p>
+    <label>📝 Name</label>
+    <input type="text" id="add-name" placeholder="e.g. Old Laptop"/>
+    <label>💸 Price (₱)</label>
+    <input type="number" id="add-price" placeholder="e.g. 1500"/>
+    <label>🏷️ Category</label>
+    <select id="add-category">
+      <option value="">Select a category</option>
+      <option value="Electronics">📱 Electronics</option>
+      <option value="Clothing">👕 Clothing</option>
+      <option value="Accessories">👜 Accessories</option>
+      <option value="Jewelry">💍 Jewelry</option>
+      <option value="Footwear">👟 Footwear</option>
+      <option value="Books">📚 Books</option>
+      <option value="Sports">⚽ Sports</option>
+      <option value="Beauty">💄 Beauty</option>
+      <option value="Furniture">🪑 Furniture</option>
+      <option value="Memorabilia">🏅 Memorabilia</option>
+      <option value="Photography">📷 Photography</option>
+      <option value="Collectibles">🎯 Collectibles</option>
+      <option value="Fitness">💪 Fitness</option>
+      <option value="Instruments">🎸 Instruments</option>
+      <option value="Travel">✈️ Travel</option>
+    </select>
+    <label>📄 Description</label>
+    <textarea id="add-description" placeholder="Short description (10–50 characters)..."></textarea>
+    <label>👤 Seller</label>
+    <input type="text" id="add-seller" placeholder="Your name"/>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('addModal')">❌ Cancel</button>
+      <button class="btn-primary" onclick="submitAdd()">✅ Add Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- Update Modal -->
+<div class="modal-overlay" id="updateModal">
+  <div class="modal">
+    <h2>✏️ Update Product</h2>
+    <p class="modal-subtitle" style="color:#94a3b8;">⚠️ This feature is not yet implemented.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('updateModal')">❌ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <h2>🗑️ Delete Product</h2>
+    <p class="modal-subtitle" style="color:#94a3b8;">⚠️ This feature is not yet implemented.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('deleteModal')">❌ Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let currentPage = 1;
+  let totalPages = 1;
+  let totalResults = 0;
+
+  function openAddModal() { document.getElementById('addModal').classList.add('active'); }
+  function openUpdateModal() { document.getElementById('updateModal').classList.add('active'); }
+  function openDeleteModal() { document.getElementById('deleteModal').classList.add('active'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function buildQuery() {
+    const params = new URLSearchParams();
+
+    const category = document.getElementById('categoryFilter').value;
+    const minPrice = document.getElementById('minPrice').value;
+    const maxPrice = document.getElementById('maxPrice').value;
+    const sort = document.getElementById('sortBy').value;
+    const limit = document.getElementById('limit').value;
+
+    if (category) params.append('category', category);
+    if (minPrice) params.append('price[gte]', minPrice);
+    if (maxPrice) params.append('price[lte]', maxPrice);
+    if (sort) params.append('sort', sort);
+    if (limit) params.append('limit', limit);
+    params.append('page', currentPage);
+
+    return params.toString();
+  }
+
+  async function loadProducts() {
+    try {
+      const query = buildQuery();
+      const response = await fetch(`/overview?${query}`);
+      const html = await response.text();
+
+      // Extract product cards from the response
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const productCards = doc.querySelector('.grid').innerHTML;
+
+      // Update the grid with new products
+      document.querySelector('.grid').innerHTML = productCards;
+
+      // Get total results from API for pagination
+      const apiResponse = await fetch(`/api/v1/products?${query}`);
+      const data = await apiResponse.json();
+
+      if (data.status === 'success') {
+        totalResults = data.results;
+        const limit = parseInt(document.getElementById('limit').value) || 10;
+        totalPages = Math.ceil(totalResults / limit);
+
+        updatePaginationInfo();
+        updatePaginationControls();
+      }
+    } catch (error) {
+      showToast('Error loading products');
+    }
+  }
+
+  function applyFilters() {
+    currentPage = 1;
+    loadProducts();
+  }
+
+  function changePage(direction) {
+    if (direction === 'prev' && currentPage > 1) {
+      currentPage--;
+    } else if (direction === 'next' && currentPage < totalPages) {
+      currentPage++;
+    }
+    loadProducts();
+  }
+
+  function updatePaginationInfo() {
+    const limit = parseInt(document.getElementById('limit').value) || 10;
+    const start = (currentPage - 1) * limit + 1;
+    const end = Math.min(currentPage * limit, totalResults);
+
+    document.getElementById('paginationInfo').textContent =
+      `📊 Showing ${start}-${end} of ${totalResults} products`;
+  }
+
+  function updatePaginationControls() {
+    document.getElementById('prevBtn').disabled = currentPage === 1;
+    document.getElementById('nextBtn').disabled = currentPage === totalPages;
+
+    let pageNumbers = '';
+    const maxVisible = 5;
+    let start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+    let end = Math.min(totalPages, start + maxVisible - 1);
+
+    if (end - start + 1 < maxVisible) {
+      start = Math.max(1, end - maxVisible + 1);
+    }
+
+    for (let i = start; i <= end; i++) {
+      const className = i === currentPage ? 'active' : '';
+      pageNumbers += `<button class="${className}" onclick="goToPage(${i})">${i}</button>`;
+    }
+
+    document.getElementById('pageNumbers').innerHTML = pageNumbers;
+  }
+
+  function goToPage(page) {
+    currentPage = page;
+    loadProducts();
+  }
+
+  async function submitAdd() {
+    const name = document.getElementById('add-name').value.trim();
+    const price = document.getElementById('add-price').value.trim();
+    const category = document.getElementById('add-category').value.trim();
+    const description = document.getElementById('add-description').value.trim();
+    const seller = document.getElementById('add-seller').value.trim();
+
+    if (!name || !price) return showToast('Name and Price are required.');
+
+    const res = await fetch('/api/v1/products', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, price: Number(price), category, description, seller })
+    });
+
+    if (res.ok) {
+      closeModal('addModal');
+      showToast('Product added! Refreshing...');
+      setTimeout(() => location.reload(), 1200);
+    } else {
+      showToast('Something went wrong.');
+    }
+  }
+
+  // Initialize pagination info on page load
+  document.addEventListener('DOMContentLoaded', async function() {
+    try {
+      const response = await fetch('/api/v1/products?limit=1');
+      const data = await response.json();
+      if (data.status === 'success') {
+        totalResults = data.results;
+        const limit = parseInt(document.getElementById('limit').value) || 10;
+        totalPages = Math.ceil(totalResults / limit);
+        updatePaginationInfo();
+        updatePaginationControls();
+      }
+    } catch (e) {
+      document.getElementById('paginationInfo').textContent = '📊 Products loaded';
+    }
+  });
+</script>
+
+</body>
+</html>

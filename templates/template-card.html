@@ -1,0 +1,14 @@
+<div class="card">
+  <div class="card-header">
+    <span class="badge">{{CATEGORY_EMOJI}} {{CATEGORY}}</span>
+  </div>
+  <h2 class="card-name">{{NAME}}</h2>
+  <div class="price">₱{{PRICE}}</div>
+  <div class="seller">👤 {{SELLER}}</div>
+  <div class="card-actions">
+    <a class="btn-view" href="/item?id={{ID}}">👁️ View</a>
+    <a class="btn-api" href="/api/v1/products/{{ID}}" target="_blank">📊 API</a>
+    <button class="btn-edit" onclick="openUpdateModal()">✏️ Update</button>
+    <button class="btn-delete" onclick="openDeleteModal()">🗑️ Delete</button>
+  </div>
+</div>
